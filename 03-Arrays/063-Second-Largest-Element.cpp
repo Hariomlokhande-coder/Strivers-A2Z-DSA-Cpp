@@ -75,3 +75,34 @@ int main() {
     cout << secondLargest(nums) << endl;
     return 0;
 }
+
+
+//JAVA
+
+public class main{
+  public static void main(String[] args){
+    int[] nums={1,2,4,7,7,5};
+    int n=nums.length;
+    int largest = nums[0];
+    int secondLargest =0;
+    boolean found= false;
+
+    for (int i=1; i<n; i++){
+      if(nums[i]> largest){
+        secondLargest= largest;
+        found =true;
+        largest = nums[i];
+
+      }
+
+      else if (nums[i] < largest){
+        if (!found || nums[i]> secondLargest){
+          secondLargest = nums[i];
+          found = true;
+        }
+
+      }
+    }
+    System.out.println(found ? secondLargest : -1);
+  }
+}
